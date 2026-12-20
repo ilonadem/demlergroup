@@ -301,11 +301,15 @@ footer {
   color: #0f1b2b;
 }
 
-/* Lecture-notes toggle: a quiet text link with a small chevron, set between thin rules */
-.notes-accordion {
+/* Lecture-notes page: rules sit between sections, not inside them */
+.notes-section + .notes-section {
+  padding-top: 28px;
   border-top: 1px solid #d4deef;
-  border-bottom: 1px solid #d4deef;
-  padding: 14px 0;
+}
+
+/* Lecture-notes toggle: a quiet text link with a small chevron, sitting right under the preview */
+.notes-accordion {
+  margin: 0;
 }
 
 .notes-accordion summary {
@@ -375,15 +379,12 @@ footer {
 }
 
 .notes-preview {
-  display: flex;
-  justify-content: center;
-  width: fit-content;
-  max-width: 100%;
-  margin: 10px auto 16px auto;
+  width: 100%;
+  margin: 4px 0 12px 0;         /* tight to the heading above and the toggle below, so they read as one unit */
 }
 
 .notes-preview img {
-  width: 70%;
+  width: 100%;                  /* span the full content column */
   height: auto;
   display: block;
 }
@@ -586,6 +587,23 @@ footer {
 .paper-list a {
   word-break: break-word;
   overflow-wrap: anywhere;
+}
+
+/* Lecture-notes page: lists flow into two columns on wider screens */
+@media (min-width: 901px) {
+  .two-col-list {
+    columns: 2;
+    column-gap: 48px;
+  }
+
+  .two-col-list li {
+    break-inside: avoid;        /* keep each item whole within a column */
+    margin-bottom: 10px;
+  }
+
+  .two-col-list li + li {
+    margin-top: 0;              /* spacing below instead, so both columns start level */
+  }
 }
 
 .person-name {
